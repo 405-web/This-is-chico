@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title> Chico 💖</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Segoe UI", Arial, sans-serif;
+  overflow: hidden;
+}
+
+/* Floating hearts */
+.heart-bg {
+  position: absolute;
+  font-size: 22px;
+  animation: floatUp 12s linear infinite;
+  opacity: 0.6;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(100vh); }
+  to { transform: translateY(-120vh); }
+}
+
+/* Card */
+.card {
+  background: white;
+  padding: 35px 45px;
+  border-radius: 22px;
+  max-width: 460px;
+  text-align: center;
+  box-shadow: 0 18px 45px rgba(0,0,0,0.25);
+  position: relative;
+  animation: popIn 1s ease;
+  z-index: 5;
+}
+
+@keyframes popIn {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+h1 { color: #e2557a; }
+
+.message {
+  margin-top: 15px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: #444;
+  min-height: 120px;
+}
+
+/* Buttons */
+button {
+  margin: 12px 6px;
+  padding: 10px 22px;
+  border: none;
+  background: linear-gradient(135deg,#ff5f8a,#ff8fb1);
+  color: white;
+  font-size: 15px;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: .25s ease;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+button:hover { transform: scale(1.05); }
+
+#noBtn {
+  background: linear-gradient(135deg,#aaa,#888);
+  position: absolute;
+}
+
+/* Hearts pulse */
+.big-heart {
+  font-size: 48px;
+  animation: pulse 1.4s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+
+/* Confetti */
+.confetti {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+  to { transform: translateY(100vh) rotate(720deg); opacity:0; }
+}
+
+.secret {
+  display: none;
+  margin-top: 15px;
+  font-weight: bold;
+  color: #e2557a;
+  font-size: 18px;
+}
+
+.comfort {
+  display: none;
+  margin-top: 14px;
+  font-size: 15px;
+  color: #666;
+}
+
+footer {
+  margin-top: 15px;
+  font-size: 14px;
+  color: #777;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Floating hearts -->
+<span class="heart-bg" style="left:10%; animation-delay:0s;">💗</span>
+<span class="heart-bg" style="left:30%; animation-delay:2s;">💖</span>
+<span class="heart-bg" style="left:50%; animation-delay:4s;">💕</span>
+<span class="heart-bg" style="left:70%; animation-delay:1s;">💘</span>
+<span class="heart-bg" style="left:90%; animation-delay:3s;">❤️</span>
+
+<!-- Background music -->
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_61c8c2a8d8.mp3">
+</audio>
+
+<div class="card">
+  <h1>Hello! hai-ding 😊</h1>
+
+  <!-- Start Button -->
+  <button id="startBtn" onclick="startTyping()">Click Me  💌</button>
+
+  <div id="typewriter" class="message"></div>
+
+  <div id="buttons" style="display:none; position:relative; height:80px;">
+    <button onclick="yes()">Yes chico? 💕</button>
+    <button id="noBtn">No chico?🙈</button>
+  </div>
+
+  <div id="secret" class="secret">
+    yayyyy!💖 pasensya ka na haha 😅  
+    napilitan ka tuloy mag yes!  
+    Thank you for making me this happy—even if we only met once and didn’t talk much in person.  
+    You’re really special to me.
+    <div class="big-heart">❤️</div>
+  </div>
+
+  <div id="comfort" class="comfort">
+    That’s totally okay 🤍 Thank you for being honest.  
+    I still appreciate you so much, and I hope this made you smile kahit konti.
+  </div>
+
+  <footer>— From me Doc Dino-saur 🦖</footer>
+</div>
+
+<script>
+const text = `I just wanted to be honest and say something that’s been on my mind.
+I’ve grown to really like you, and I appreciate you more than you probably realize.
+Talking to you makes my days lighter.
+No pressure at all—just wanted you to know how I feel. Whatever your answer is, I respect it completely.
+I hope you never feel rushed or uncomfortable, and I want you to know that I care about your peace and happiness above anything else. I’m grateful just to be able to talk to you, and that won’t change.`;
+
+let i = 0;
+let started = false;
+
+function startTyping() {
+  if (started) return;
+  started = true;
+
+  document.getElementById("startBtn").style.display = "none";
+  document.getElementById("bgMusic").play();
+
+  const el = document.getElementById("typewriter");
+
+  const interval = setInterval(() => {
+    el.innerHTML += text.charAt(i);
+    i++;
+    if (i >= text.length) {
+      clearInterval(interval);
+      document.getElementById("buttons").style.display = "block";
+    }
+  }, 35);
+}
+
+/* YES */
+function yes() {
+  document.getElementById("secret").style.display = "block";
+  document.getElementById("comfort").style.display = "none";
+  launchConfetti();
+}
+
+/* NO runs away */
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseenter", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+
+function moveNo() {
+  const card = document.querySelector(".card");
+  const maxX = card.clientWidth - 100;
+  const maxY = card.clientHeight - 120;
+
+  noBtn.style.left = Math.random() * maxX + "px";
+  noBtn.style.top  = Math.random() * maxY + "px";
+}
+
+/* If somehow clicked */
+noBtn.addEventListener("click", () => {
+  document.getElementById("comfort").style.display = "block";
+  document.getElementById("secret").style.display = "none";
+});
+
+/* Confetti */
+function launchConfetti() {
+  for (let i = 0; i < 80; i++) {
+    const c = document.createElement("div");
+    c.className = "confetti";
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.top = "-10px";
+    c.style.backgroundColor =
+      `hsl(${Math.random()*360},80%,60%)`;
+    document.body.appendChild(c);
+
+    setTimeout(() => c.remove(), 3000);
+  }
+}
+</script>
+
+</body>
+</html>
